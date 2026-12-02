@@ -21,7 +21,7 @@ To update, replace the folder's contents with the new release and click the relo
 
 **Firefox**
 
-The code runs on Firefox 121 and later. Firefox only keeps unsigned extensions until it restarts (`about:debugging` > **Load Temporary Add-on**), so for daily use the zip has to be signed through [addons.mozilla.org](https://addons.mozilla.org/developers/) as an unlisted add-on.
+The extension runs on Firefox 121 and later (tested on Firefox 154: page features, saved ticks and notes, and registration alerts). Firefox only keeps unsigned extensions until it restarts (`about:debugging` > **Load Temporary Add-on**), so for daily use the zip has to be signed through [addons.mozilla.org](https://addons.mozilla.org/developers/) as an unlisted add-on.
 
 ## Features
 
@@ -95,6 +95,8 @@ The EMA page has no tournament ids, so a tournament is identified by its name an
 Registration dates are read from the formats the calendar uses: `15th June 2026`, `December 1st, 2026` and `March 2027` (taken as the 1st).
 
 Chromium loads an extension's CSS before the site's own stylesheets, so the layout rules use selectors that are strictly more specific than the site's.
+
+The EMA site only answers over plain HTTP. The manifest sets its own `content_security_policy` because Firefox's default Manifest V3 policy includes `upgrade-insecure-requests`, which would turn the alert checker's request into an HTTPS request that fails.
 
 ## Development
 

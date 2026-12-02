@@ -1,10 +1,13 @@
 {
   "manifest_version": 3,
   "name": "EMA Calendar Tracker",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Filter the EMA tournament calendar, track registration and payment, and get alerted when registration opens.",
   "permissions": ["storage", "alarms", "notifications"],
   "host_permissions": ["http://mahjong-europe.org/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "ema-calendar-tracker@extension"
