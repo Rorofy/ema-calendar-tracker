@@ -108,3 +108,7 @@ git push origin v1.4.0
 ```
 
 The [release workflow](.github/workflows/release.yml) zips the extension files and attaches the zip to a GitHub release for that tag.
+
+## License
+
+[MIT](LICENSE)
