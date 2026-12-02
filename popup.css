@@ -108,3 +108,87 @@ select {
   color: var(--muted);
   font-size: 11px;
 }
+
+.popup-link {
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: #006699;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.popup-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Backup page (opens in a tab) ---------- */
+
+body.page {
+  box-sizing: border-box;
+  width: auto;
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+}
+
+html:has(body.page) {
+  background: #f2f7fc;
+}
+
+h2 {
+  margin: 16px 0 4px;
+  color: var(--navy);
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+
+button,
+.button {
+  padding: 7px 14px;
+  border: 1px solid var(--navy);
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  font: 600 13px "Segoe UI", Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.button.secondary {
+  background: #fff;
+  color: var(--navy);
+}
+
+button:focus-visible,
+.button:focus-within {
+  outline: 2px solid #006699;
+  outline-offset: 2px;
+}
+
+.button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+#status {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  color: #2e6b2e;
+  font-weight: 600;
+}
+
+#status.error {
+  color: #b42318;
+}

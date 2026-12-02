@@ -67,6 +67,17 @@ The **Mine** filter then lists only the tournaments you track:
 
 Click the extension's icon in the toolbar to turn alerts on and choose All, Riichi only or MCR only. While the browser is open, the extension reads the EMA calendar every 6 hours and shows a notification when a tournament's registration opening date has arrived. Only openings from the day you turn alerts on are announced, and each tournament is announced once. Clicking the notification opens the calendar.
 
+### Backup
+
+![Backup page](docs/screenshots/backup.png)
+
+The popup's **Back up or restore ticks and notes** link opens a page where you can:
+
+- **Export to a file**: saves your ticks, notes and filter choices as `ema-calendar-tracker-backup-<date>.json`.
+- **Import a file**: adds a backup's tournaments to the ones already in the browser. A tournament present in both takes the backup's ticks and note.
+
+Use it to keep a copy, move to another browser (Chrome to Firefox, for example), or restore after removing the extension. Import also accepts a plain dump made in the extension's console with `JSON.stringify(await chrome.storage.sync.get(null))`.
+
 ### Wider layout
 
 The site's 980px page is widened to 1200px (header and menu bar included) so dates and places stay on one line next to the extra columns. On smaller windows it shrinks back, never below the original 980px.
@@ -89,7 +100,8 @@ Permissions: `storage` (ticks and notes), `alarms` (the 6-hour check), `notifica
 | `shared.js` | Parsing shared by the page and the background: month headings, day ranges, registration dates, tournament keys. |
 | `content.js` / `content.css` | Everything on the calendar page: filters, columns, notes, links, badges, layout. |
 | `background.js` | Alert checker: fetches the calendar, parses it, sends notifications. |
-| `popup.html` / `popup.js` / `popup.css` | Alert settings. |
+| `popup.html` / `popup.js` / `popup.css` | Alert settings, and the link to the backup page. |
+| `options.html` / `options.js` | Backup page: export and import. It opens in a tab because a file picker closes a toolbar popup. |
 | `icons/` | Extension icons. |
 
 The EMA page has no tournament ids, so a tournament is identified by its name and day range (for example `Hannover open 2026|12-13`). If the EMA renames a tournament or changes its days, its ticks and note no longer match.

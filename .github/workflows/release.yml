@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p dist/extension
           cp -r manifest.json shared.js content.js content.css background.js \
-            popup.html popup.js popup.css icons dist/extension/
+            popup.html popup.js popup.css options.html options.js icons dist/extension/
 
       - name: Build the Chrome zip
         run: (cd dist/extension && zip -r "../ema-calendar-tracker-$GITHUB_REF_NAME.zip" .)

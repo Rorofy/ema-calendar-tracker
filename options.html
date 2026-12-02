@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EMA Calendar Tracker: backup</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="page">
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <h1>EMA Calendar Tracker</h1>
+  </header>
+  <h2>Backup</h2>
+  <p>Your ticks, notes and filter choices, saved to a file you can keep or move to another browser.</p>
+  <div class="actions">
+    <button type="button" id="export">Export to a file</button>
+    <label class="button secondary">
+      Import a file
+      <input type="file" id="import" accept=".json,application/json">
+    </label>
+  </div>
+  <p class="foot">Importing adds the file's tournaments to the ones already here; a tournament in both takes the file's ticks and note. Reload the calendar page afterwards.</p>
+  <p id="status" role="status"></p>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -30,4 +30,10 @@ enabled.addEventListener("change", async () => {
 
 rules.addEventListener("change", () => update({ rules: rules.value }));
 
+document.getElementById("backup").addEventListener("click", (event) => {
+  event.preventDefault();
+  chrome.runtime.openOptionsPage();
+  window.close();
+});
+
 load();
