@@ -10,8 +10,15 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+      AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
     steps:
       - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
 
       - name: Check the tag matches the manifest version
         run: |
@@ -21,17 +28,38 @@ jobs:
             exit 1
           fi
 
-      - name: Build the extension zip
+      - name: Collect the extension files
         run: |
-          mkdir dist
-          zip -r "dist/ema-calendar-tracker-$GITHUB_REF_NAME.zip" \
-            manifest.json shared.js content.js content.css background.js \
-            popup.html popup.js popup.css icons
+          mkdir -p dist/extension
+          cp -r manifest.json shared.js content.js content.css background.js \
+            popup.html popup.js popup.css icons dist/extension/
+
+      - name: Build the Chrome zip
+        run: (cd dist/extension && zip -r "../ema-calendar-tracker-$GITHUB_REF_NAME.zip" .)
+
+      # The manifest's "key" only pins the Chromium extension ID; Firefox uses gecko.id.
+      - name: Prepare and lint the Firefox build
+        run: |
+          cp -r dist/extension dist/firefox
+          jq 'del(.key)' dist/extension/manifest.json > dist/firefox/manifest.json
+          npx --yes web-ext@10.8.0 lint --source-dir dist/firefox
+
+      - name: Sign the Firefox build on addons.mozilla.org (unlisted)
+        if: env.AMO_API_KEY != ''
+        run: |
+          npx --yes web-ext@10.8.0 sign --channel unlisted \
+            --source-dir dist/firefox --artifacts-dir dist/signed \
+            --api-key "$AMO_API_KEY" --api-secret "$AMO_API_SECRET"
+          mv dist/signed/*.xpi "dist/ema-calendar-tracker-$GITHUB_REF_NAME.xpi"
 
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.zip \
-            --title "$GITHUB_REF_NAME" \
-            --notes "Unzip, then load the folder with **Load unpacked** in \`chrome://extensions\` (Developer mode on). See the README for details."
+          notes="**Chrome, Edge**: unzip the .zip, then load the folder with **Load unpacked** in \`chrome://extensions\` (Developer mode on)."
+          if [ -f "dist/ema-calendar-tracker-$GITHUB_REF_NAME.xpi" ]; then
+            notes="$notes"$'\n\n'"**Firefox**: open the .xpi with Firefox to install it."
+          fi
+          shopt -s nullglob
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.xpi \
+            --title "$GITHUB_REF_NAME" --notes "$notes"$'\n\n'"See the README for details."

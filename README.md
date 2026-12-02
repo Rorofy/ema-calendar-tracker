@@ -19,9 +19,11 @@ Get the latest `ema-calendar-tracker-<version>.zip` from the [Releases page](../
 
 To update, unzip the new release over the same folder and click the reload arrow on the extension's card. Ticks, notes and settings are kept: the manifest's `key` gives the extension the same ID (`hfidecddfpdjfkodpeicogaeniphhklc`) whatever folder it is loaded from, and the browser stores its data under that ID. Do not click **Remove** to update: removing an extension deletes its data.
 
-**Firefox**
+**Firefox** (140 or later)
 
-The extension runs on Firefox 121 and later (tested on Firefox 154: page features, saved ticks and notes, and registration alerts). Firefox only keeps unsigned extensions until it restarts (`about:debugging` > **Load Temporary Add-on**), so for daily use the zip has to be signed through [addons.mozilla.org](https://addons.mozilla.org/developers/) as an unlisted add-on.
+Download the `.xpi` from the release and open it with Firefox (or drag it onto a Firefox window), then confirm the installation. The `.xpi` is signed by Mozilla as an unlisted add-on, so it stays installed across restarts. Firefox does not update it automatically: install the next release's `.xpi` the same way; ticks and notes are kept.
+
+For testing without a signed file: `about:debugging#/runtime/this-firefox` > **Load Temporary Add-on** > pick `manifest.json`. Firefox removes a temporary add-on when it restarts, but keeps its data for the next time it is loaded.
 
 ## Features
 
@@ -109,7 +111,7 @@ git tag v1.4.0
 git push origin v1.4.0
 ```
 
-The [release workflow](.github/workflows/release.yml) zips the extension files and attaches the zip to a GitHub release for that tag.
+The [release workflow](.github/workflows/release.yml) zips the extension files for Chromium, lints a Firefox build with `web-ext`, has it signed on addons.mozilla.org as an unlisted add-on, and attaches the `.zip` and the signed `.xpi` to a GitHub release for that tag. Signing needs two repository secrets, `AMO_API_KEY` and `AMO_API_SECRET`, from [your AMO API credentials](https://addons.mozilla.org/developers/addon/api/key/); without them the release only has the `.zip`.
 
 ## License
 
