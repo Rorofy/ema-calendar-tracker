@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EMA Calendar Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <h1>EMA Calendar Tracker</h1>
+  </header>
+  <label class="row">
+    <span>
+      <strong>Registration alerts</strong>
+      <small>A notification when a tournament's registration opens.</small>
+    </span>
+    <input type="checkbox" id="enabled">
+    <i aria-hidden="true"></i>
+  </label>
+  <label class="row" id="rules-row">
+    <span><strong>For</strong></span>
+    <select id="rules">
+      <option value="All">All tournaments</option>
+      <option value="Riichi">Riichi only</option>
+      <option value="MCR">MCR only</option>
+    </select>
+  </label>
+  <p class="foot">The EMA calendar is checked every 6 hours while the browser is open.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

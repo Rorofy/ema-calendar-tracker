@@ -1,0 +1,350 @@
+/* Colours taken from the site: navy menu bar, link blue, table header blue.
+   Chrome loads this file before the site's stylesheets, so a rule only wins
+   with a strictly more specific selector than the site's own. */
+:root {
+  --emat-navy: #0c3a6d;
+  --emat-blue: #006699;
+  --emat-line: #c9dcee;
+  --emat-muted: #4d6a87;
+}
+
+/* ---------- Filter panel ---------- */
+
+.emat-panel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 14px 0 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--emat-line);
+  border-left: 4px solid var(--emat-navy);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f7fbff 0%, #eef5fc 100%);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+.emat-label {
+  color: var(--emat-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.emat-control {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.emat-seg {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--emat-line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(12, 58, 109, 0.06);
+}
+
+.emat-panel .emat-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #33495f;
+  font: 600 12px "Segoe UI", Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.emat-panel .emat-seg button:hover {
+  background: #e8f1fa;
+}
+
+.emat-panel .emat-seg button[aria-pressed="true"] {
+  background: var(--emat-navy);
+  color: #fff;
+}
+
+.emat-panel button:focus-visible,
+.emat-panel select:focus-visible,
+.emat-switch input:focus-visible + span {
+  outline: 2px solid var(--emat-blue);
+  outline-offset: 1px;
+}
+
+.emat-count {
+  min-width: 14px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: #e3edf7;
+  color: var(--emat-muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.emat-seg button[aria-pressed="true"] .emat-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.emat-panel .emat-select {
+  min-width: 190px;
+  padding: 6px 30px 6px 10px;
+  border: 1px solid var(--emat-line);
+  border-radius: 8px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234d6a87' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 11px center;
+  box-shadow: 0 1px 2px rgba(12, 58, 109, 0.06);
+  color: #33495f;
+  font: 600 12px "Segoe UI", Arial, Helvetica, sans-serif;
+  appearance: none;
+  cursor: pointer;
+}
+
+.emat-panel .emat-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #33495f;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emat-switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.emat-switch span {
+  position: relative;
+  width: 30px;
+  height: 17px;
+  border-radius: 9px;
+  background: #c3d3e3;
+  transition: background-color 0.15s;
+}
+
+.emat-switch span::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s;
+}
+
+.emat-switch input:checked + span {
+  background: var(--emat-navy);
+}
+
+.emat-switch input:checked + span::after {
+  transform: translateX(13px);
+}
+
+/* The site's ".column p" resets padding and margin on every paragraph. */
+.emat-panel .emat-summary {
+  grid-column: 3;
+  margin: 0;
+  padding-left: 32px;
+  border-left: 1px solid var(--emat-line);
+  color: var(--emat-muted);
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.emat-summary strong {
+  display: block;
+  color: var(--emat-navy);
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* ---------- Page width ---------- */
+
+/* The site fixes its content area at 980px; the 220px added keeps Date and Place
+   on one line next to the four extra columns, without overflowing small windows. */
+#ja-wrapper #ja-container > .main,
+#ja-wrapper #ja-header > .main {
+  width: 1200px;
+  max-width: max(980px, calc(100vw - 40px));
+}
+
+#ja-wrapper #ja-mainnav > .main {
+  width: 1210px;
+  max-width: max(990px, calc(100vw - 30px));
+}
+
+/* The 990px header picture has white edges: center it on white and move the
+   clickable logo by the same offset so it stays over the drawn logo. */
+#ja-wrapper #ja-header > .main {
+  background-color: #fff;
+  background-position: 50% 0;
+}
+
+#ja-wrapper #ja-header > .main > .inner {
+  padding-left: calc((100% + 10px - 990px) / 2);
+}
+
+/* ---------- Table ---------- */
+
+.TCTT_lignes > div[hidden] {
+  display: none !important;
+}
+
+.TCTT_lignes > div > .emat-head,
+.TCTT_lignes > div > .emat-cell {
+  width: 62px;
+  min-width: 62px;
+  max-width: 62px;
+  box-sizing: border-box;
+}
+
+.emat-cell input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--emat-navy);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.TCTT_lignes > .emat-registered > p {
+  background-color: #fff6d6;
+}
+
+.TCTT_lignes > .emat-paid > p {
+  background-color: #e3f4e0;
+}
+
+.emat-map {
+  color: var(--emat-blue);
+  text-decoration: none;
+}
+
+.emat-map:hover {
+  text-decoration: underline;
+}
+
+.emat-map img {
+  border: 0;
+}
+
+.TCTT_lignes .emat-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: #d9480f;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.TCTT_lignes .emat-tool {
+  float: right;
+  margin-left: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #8aa2ba;
+  cursor: pointer;
+}
+
+.TCTT_lignes .emat-tool:hover,
+.TCTT_lignes .emat-tool:focus-visible {
+  background: #e3edf7;
+  color: var(--emat-navy);
+}
+
+.TCTT_lignes .emat-tool svg {
+  width: 15px;
+  height: 15px;
+}
+
+.TCTT_lignes > div > .emat-note-cell {
+  width: 46px;
+  min-width: 46px;
+  max-width: 46px;
+  box-sizing: border-box;
+}
+
+.TCTT_lignes .emat-note-cell .emat-tool {
+  float: none;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.TCTT_lignes .emat-has-note {
+  --emat-note-fill: currentColor;
+  --emat-note-lines: #fff;
+  color: var(--emat-navy);
+}
+
+/* ---------- Note popover ---------- */
+
+.emat-pop {
+  position: absolute;
+  z-index: 1000;
+  padding: 10px;
+  border: 1px solid var(--emat-line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(12, 58, 109, 0.18);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+.emat-pop[hidden] {
+  display: none;
+}
+
+body .emat-pop .emat-pop-title {
+  max-width: 260px;
+  margin: 0 0 6px;
+  padding: 0;
+  overflow: hidden;
+  color: var(--emat-navy);
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Resizable in both directions, so a long note can be read without widening the page. */
+body .emat-pop textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 260px;
+  min-width: 200px;
+  min-height: 60px;
+  padding: 6px 8px;
+  border: 1px solid var(--emat-line);
+  border-radius: 6px;
+  color: #33495f;
+  font: 12px/1.4 "Segoe UI", Arial, Helvetica, sans-serif;
+  resize: both;
+}
+
+body .emat-pop textarea:focus {
+  border-color: var(--emat-blue);
+  outline: none;
+}
