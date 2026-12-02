@@ -17,7 +17,7 @@ Get the latest `ema-calendar-tracker-<version>.zip` from the [Releases page](../
 3. Click **Load unpacked** and pick the unzipped folder.
 4. Open the [EMA calendar](http://mahjong-europe.org/ranking/Calendar.html).
 
-To update, replace the folder's contents with the new release and click the reload arrow on the extension's card. Your ticks and notes are kept as long as the folder path stays the same.
+To update, unzip the new release over the same folder and click the reload arrow on the extension's card. Ticks, notes and settings are kept: the manifest's `key` gives the extension the same ID (`hfidecddfpdjfkodpeicogaeniphhklc`) whatever folder it is loaded from, and the browser stores its data under that ID. Do not click **Remove** to update: removing an extension deletes its data.
 
 **Firefox**
 
@@ -73,7 +73,7 @@ The site's 980px page is widened to 1200px (header and menu bar included) so dat
 
 ## Privacy
 
-- Ticks, notes and filter choices are stored with `chrome.storage.sync`: in your browser profile, synced to your other computers if browser sync is on.
+- Ticks, notes and filter choices are stored with `chrome.storage.sync`: in your browser profile, synced to your other computers if browser sync is on (the fixed extension ID makes every computer's copy the same extension).
 - The "already seen" list for the New badge and the alert settings are stored locally on each computer.
 - The only network request the extension makes itself is reading the EMA calendar page, and only when alerts are on. Maps and Calendar open only when you click them.
 
@@ -83,7 +83,7 @@ Permissions: `storage` (ticks and notes), `alarms` (the 6-hour check), `notifica
 
 | File | Role |
 | --- | --- |
-| `manifest.json` | Manifest V3; declares a service worker for Chromium and background scripts for Firefox. |
+| `manifest.json` | Manifest V3; declares a service worker for Chromium and background scripts for Firefox. Its `key` (Chromium) and `browser_specific_settings.gecko.id` (Firefox) fix the extension's ID, so stored data survives updates. |
 | `shared.js` | Parsing shared by the page and the background: month headings, day ranges, registration dates, tournament keys. |
 | `content.js` / `content.css` | Everything on the calendar page: filters, columns, notes, links, badges, layout. |
 | `background.js` | Alert checker: fetches the calendar, parses it, sends notifications. |

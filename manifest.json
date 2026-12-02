@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "EMA Calendar Tracker",
-  "version": "1.4.1",
+  "version": "1.5.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAztsFQKADBXvgbz0tv2ew3CRAR7smQyzj/bky10+IcS/D05hWo88ZGtorjAjSHZ92Fvgp0+/uUkktCE7to8EF28zd6eHZSGN6KXk1189lYJTW26BUpFdYd5JLbEuXgjiYnn8Op9OPpp6Sv6OysFDJLmDQTaNhUs1I9nAJgnSuehscc29+7/2gwa9K2t6S+pZjvKOqS9GvK+29ceIUb2hXL02kvU+JiDJBah5r7p8Wq86gTzUszFbr/mZFD5Kkw2OgH4X1hpcSJy7xFztcK6mGuhj8plht3rBH9v8isQwjjUjD0PAitRd/qRap6VBcg8WG9R+9SzOzJhMbN6+YEog/zQIDAQAB",
   "description": "Filter the EMA tournament calendar, track registration and payment, and get alerted when registration opens.",
   "permissions": ["storage", "alarms", "notifications"],
   "host_permissions": ["http://mahjong-europe.org/*"],
